@@ -1,0 +1,48 @@
+/* HAPS website concept — base styles (Phase 1 skeleton). Phase 2 expands this into the full design system. */
+:root {
+  --ivory: #F7F4EE;
+  --charcoal: #1C1C1A;
+  --gold: #B38C66;
+  --burnt: #D45917;
+  --brown: #4F3227;
+  --warm-gray: #7A685A;
+  --line: #E4DED3;
+  --serif: "Playfair Display", Georgia, "Times New Roman", serif;
+  --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--ivory); color: var(--charcoal); font: 17px/1.6 var(--sans); }
+img { max-width: 100%; height: auto; display: block; }
+a { color: inherit; }
+
+.preview-bar { background: var(--charcoal); color: var(--ivory); font-size: 13px; text-align: center; padding: 6px 12px; letter-spacing: .02em; }
+
+.site-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px clamp(16px, 4vw, 48px); border-bottom: 1px solid var(--line); background: var(--ivory); }
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+.brand-name { font-family: var(--serif); font-size: 20px; line-height: 1.1; }
+.brand-name small { font-family: var(--sans); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--warm-gray); }
+
+.site-nav { display: flex; align-items: center; gap: 24px; font-size: 15px; }
+.site-nav a { text-decoration: none; }
+.site-nav a:hover, .site-nav a[aria-current="page"] { color: var(--burnt); }
+.nav-cta { border: 1px solid var(--charcoal); padding: 8px 16px; }
+.nav-cta:hover { background: var(--charcoal); color: var(--ivory) !important; }
+.menu-toggle { display: none; background: none; border: 1px solid var(--charcoal); padding: 8px 14px; font: inherit; cursor: pointer; }
+
+.shell { max-width: 960px; margin: 0 auto; padding: 96px 24px; min-height: 50vh; }
+.shell h1 { font-family: var(--serif); font-weight: 500; font-size: clamp(36px, 5vw, 56px); margin: 0 0 16px; }
+.shell-note { color: var(--warm-gray); max-width: 60ch; }
+
+.site-footer { border-top: 1px solid var(--line); padding: 40px clamp(16px, 4vw, 48px); font-size: 14px; color: var(--warm-gray); text-align: center; }
+.footer-line { font-family: var(--serif); font-size: 18px; color: var(--charcoal); }
+
+a:focus-visible, button:focus-visible { outline: 2px solid var(--burnt); outline-offset: 3px; }
+
+@media (max-width: 860px) {
+  .menu-toggle { display: inline-block; }
+  .site-nav { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: flex-start; padding: 16px 24px 24px; background: var(--ivory); border-bottom: 1px solid var(--line); }
+  .site-nav.open { display: flex; }
+  .site-header { position: relative; }
+}
