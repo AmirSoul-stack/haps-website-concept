@@ -441,3 +441,8 @@ table.schedule { width: 100%; border-collapse: collapse; font-size: var(--fs-sm)
 @media (max-width: 600px) { .lead-card .lf-row { grid-template-columns: 1fr; } }
 
 .hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+/* even form rows: same control height, bottoms aligned */
+.lead-card .lf-row { align-items: end; }
+.lead-card .field input, .lead-card .field select { height: 48px; box-sizing: border-box; }
+.lead-card .field label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
