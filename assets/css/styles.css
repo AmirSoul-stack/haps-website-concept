@@ -178,6 +178,7 @@ p { margin: 0 0 var(--s-2); }
 .founders { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--s-4); margin-top: var(--s-5); }
 .founder { display: flex; gap: var(--s-3); align-items: flex-start; }
 .monogram { flex: none; width: 88px; height: 88px; border-radius: 50%; background: var(--linen); border: 1px solid var(--gold); display: grid; place-items: center; font-family: var(--serif); font-size: 30px; color: var(--brown); }
+.avatar { flex: none; width: 88px; height: 88px; border-radius: 50%; object-fit: cover; border: 1px solid var(--gold); }
 .founder h3 { font-size: 22px; }
 .founder .role { font-size: var(--fs-xs); letter-spacing: .14em; text-transform: uppercase; color: var(--gold-text); margin: 4px 0 var(--s-1); }
 .founder p { font-size: var(--fs-sm); color: var(--ink-2); }

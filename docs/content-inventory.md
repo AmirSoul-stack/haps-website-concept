@@ -189,4 +189,5 @@ This is the single source of truth for the mock-up build. Anything marked **CONF
 - Emergency response: 24/7, no time stated.
 - Private chef: advertised.
 - Discretion promise on How We Work: kept as written.
-- Testimonials: initials + area.
+- Testimonials: credited L.M. (Roaring Fork Valley homeowner), K.L. and J.G. (Homeowner).
+- Founder photos: Rhys from the current site; Jenn shown with initials until a photo is provided.
