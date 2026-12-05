@@ -2,6 +2,10 @@
 // Concept mode: forms check the required fields and show a thank-you. Nothing is sent.
 // To go live, replace the marked line in handleSubmit with a POST to the chosen form service.
 (function () {
+  // Google Apps Script web app that writes leads to the "HAPS Website Leads" sheet.
+  // Empty = concept mode (nothing is sent).
+  var FORM_ENDPOINT = '';
+
   // ---------- Mobile menu ----------
   var toggle = document.querySelector('.menu-toggle');
   var nav = document.getElementById('site-nav');
@@ -58,10 +62,24 @@
     }
     if (hint) hint.hidden = true;
 
-    // ---- Concept mode: nothing is sent. Going live: POST new FormData(form) to the form service here. ----
-    box.classList.add('sent');
-    var thanks = box.querySelector('.thanks');
-    if (thanks) { thanks.setAttribute('tabindex', '-1'); thanks.focus(); }
+    var btn = form.querySelector('button[type="submit"]');
+    function done() {
+      box.classList.add('sent');
+      var thanks = box.querySelector('.thanks');
+      if (thanks) { thanks.setAttribute('tabindex', '-1'); thanks.focus(); }
+    }
+    if (!FORM_ENDPOINT) { done(); return; } // concept mode
+
+    var data = new URLSearchParams(new FormData(form));
+    data.set('page', window.location.pathname);
+    if (btn) { btn.disabled = true; btn.textContent = 'Sending…'; }
+    // Apps Script does not return CORS headers, so the response is opaque; a network error is the only failure we can see.
+    fetch(FORM_ENDPOINT, { method: 'POST', mode: 'no-cors', body: data })
+      .then(done)
+      .catch(function () {
+        if (btn) { btn.disabled = false; btn.textContent = 'Try again'; }
+        if (hint) { hint.hidden = false; hint.textContent = 'Something went wrong. Please call us at (970) 379-1147.'; }
+      });
   }
 
   document.querySelectorAll('.js-lead').forEach(function (box) {
