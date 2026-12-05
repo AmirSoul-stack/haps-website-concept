@@ -18,9 +18,9 @@ This is the single source of truth for the mock-up build. Anything marked **CONF
 | Office | 319G Aspen Airport Business Center, Aspen, CO 81611 | Letterhead, Facebook | Use instead of P.O. Box |
 | Mailing | P.O. Box 1783, Aspen, CO 81611 | Site | Optional, footer only |
 | Email | office@highaltitudepropertyservices.com | Site, Facebook | OK |
-| Phone | Three numbers in use: (307) 247-3498 (site), (970) 379-1147 (site footer, Facebook, Chamber), 970.205.9119 (letterhead) | Various | **CONFIRM one number** |
-| Year founded | Conflicting: "Founded 2000" (About), "20+ years of experience" (YouTube), "over 10 years of combined experience" (About), a "10th Anniversary" banner on the office calendar Sept 2026 | Various | **CONFIRM** |
-| Properties managed | "50+ Managed Properties" | Homepage | CONFIRM still accurate |
+| Phone | (970) 379-1147 on every page | Luis, Dec 5 2026 | Confirmed |
+| Year founded | Not shown on the site | Luis, Dec 5 2026 | Decided |
+| Properties managed | No number shown; positioned as "Boutique by design: a limited number of homes" | Luis, Dec 5 2026 | Decided |
 | Service hours | "Managed Service Hours 9000" | About | CONFIRM or drop |
 | Satisfaction | "100% Client Satisfaction" (animated counter) | Homepage | Drop or replace with a real proof point |
 
@@ -55,7 +55,7 @@ This is the single source of truth for the mock-up build. Anything marked **CONF
 - Dry cleaning drop-off and pickup
 - Booking reservations and coordinating activities
 - Personalized concierge services tailored to guest needs
-- Private chef service — CONFIRM before advertising.
+- Private chef service — confirmed, advertised.
 
 ### Repairs & Maintenance ("From quick fixes to emergencies, we handle it all")
 - Handle basic fixes (light bulbs, leaks, clogged drains)
@@ -95,7 +95,7 @@ This is the single source of truth for the mock-up build. Anything marked **CONF
 - Quick action — fast response to minimize disruption
 - Flexible solutions — immediate fixes and long-term needs
 - Seamless coordination — keeps owners informed
-- No response-time promise stated. **CONFIRM** a number we can stand behind (e.g. on site within 60 minutes in Aspen).
+- No response time stated on the site (decided Dec 5 2026).
 
 ### Essential Seasonal Maintenance ("Key tasks to maintain safety, comfort, and curb appeal year-round")
 1. Snow removal and ice-melt application
@@ -178,3 +178,15 @@ This is the single source of truth for the mock-up build. Anything marked **CONF
 - Vail and Snowmass missing.
 - Map zoomed to the whole state; P.O. Box only.
 - 18 of 35 homepage images without alt text.
+
+
+## 10. Decisions made Dec 5, 2026
+
+- Phone: (970) 379-1147 everywhere.
+- Form reply promise: within one business day.
+- Founding year: not shown.
+- Number of homes: not shown; "Boutique by design".
+- Emergency response: 24/7, no time stated.
+- Private chef: advertised.
+- Discretion promise on How We Work: kept as written.
+- Testimonials: initials + area.
