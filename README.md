@@ -27,4 +27,4 @@ Plain HTML, CSS and a small script. No build step: open `index.html` in a browse
 
 ## Status
 
-Phase 1 of 5: page shells, navigation and publishing in place. Content arrives in Phases 2 and 3.
+Phase 2 of 5: design system and full homepage built. The other six pages arrive in Phase 3.
