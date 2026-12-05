@@ -27,4 +27,4 @@ Plain HTML, CSS and a small script. No build step: open `index.html` in a browse
 
 ## Status
 
-Phase 3 of 5: all seven pages built. Facts still to confirm are tagged on the page and listed in docs/content-inventory.md.
+Phase 4 of 5: final review done — zero accessibility violations (WCAG 2 AA), all links checked. Facts still to confirm are tagged on the page and listed in docs/content-inventory.md.
