@@ -126,6 +126,8 @@ p { margin: 0 0 var(--s-2); }
 .split-media img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
 .split-media figcaption { font-size: var(--fs-xs); color: var(--warm-gray); margin-top: 10px; }
 .split h2 { margin-bottom: var(--s-2); }
+.promise { font-family: var(--serif); font-size: clamp(20px, 2.2vw, 24px); line-height: 1.5; color: var(--brown); border-left: 2px solid var(--gold); padding-left: var(--s-3); margin: 0 0 var(--s-3); }
+.promise--wide { max-width: 46ch; font-size: clamp(22px, 2.6vw, 30px); }
 .quote-line { font-family: var(--serif); font-style: italic; font-size: 22px; line-height: 1.4; color: var(--brown); border-left: 2px solid var(--gold); padding-left: var(--s-3); margin: var(--s-4) 0; }
 
 /* ---------- Pillars ---------- */
