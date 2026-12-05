@@ -15,6 +15,7 @@ A concept redesign of the High Altitude Property Services (HAPS) website, writte
 | About | `about.html` |
 | Areas We Serve | `areas.html` |
 | Private Consultation | `contact.html` |
+| Landing page (no menu, for referrals and ads) | `consultation/index.html` |
 
 ## How it is built
 
@@ -28,3 +29,13 @@ Plain HTML, CSS and a small script. No build step: open `index.html` in a browse
 ## Status
 
 Phase 4 of 5: final review done — zero accessibility violations (WCAG 2 AA), all links checked. Facts still to confirm are tagged on the page and listed in docs/content-inventory.md.
+
+## Landing page and referral links
+
+`consultation/` is a no-menu landing page built for conversion: pain-point headline, short form, free Seasonal Readiness Check offer, proof and next steps. It is not linked from the main menu; share it directly.
+
+Add `?ref=` to the link to track who sent a lead, for example
+`https://amirsoul-stack.github.io/haps-website-concept/consultation/?ref=jane-smith`
+pre-fills "Who referred you?" and records the source in a hidden field. `?utm_source=` works for ads and social posts.
+
+Forms are in concept mode: they check the fields and show a thank-you, but send nothing. See the marked line in `assets/js/main.js` to connect a form service.

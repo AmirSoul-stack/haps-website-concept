@@ -43,8 +43,9 @@
 
     <section class="section">
       <div class="wrap contact-grid">
-        <div class="form" id="consult">
-          <form novalidate>
+        <div class="form js-lead" id="consult">
+          <form novalidate data-require-email>
+            <input type="hidden" name="source" value="">
             <div class="form-row">
               <div class="field"><label for="f-name">Full name</label><input id="f-name" name="name" autocomplete="name" required></div>
               <div class="field"><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
@@ -63,6 +64,7 @@
                 <select id="f-time" name="time"><option value="">Any time</option><option>Morning (Mountain Time)</option><option>Afternoon (Mountain Time)</option><option>Evening (Mountain Time)</option></select></div>
             </div>
             <div class="field"><label for="f-msg">Tell us about your home (optional)</label><textarea id="f-msg" name="message" placeholder="How often you visit, what you need help with, anything we should know"></textarea></div>
+            <p class="form-error" role="alert" hidden>Please add your name and a valid email so we can reach you.</p>
             <button class="btn btn--primary" type="submit">Request my consultation</button>
             <p class="form-note">Your details are kept private and used only to contact you about your home. This concept form does not send anything.</p>
           </form>
