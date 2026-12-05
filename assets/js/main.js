@@ -4,7 +4,7 @@
 (function () {
   // Google Apps Script web app that writes leads to the "HAPS Website Leads" sheet.
   // Empty = concept mode (nothing is sent).
-  var FORM_ENDPOINT = '';
+  var FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwyQvNeqIDHYfoHoWhpixxXDyp8ggM2_wRPlEUd_lR4iz44-U_aYyuC8Pgd0I7_mg0SGQ/exec';
 
   // ---------- Mobile menu ----------
   var toggle = document.querySelector('.menu-toggle');
