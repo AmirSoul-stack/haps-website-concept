@@ -27,4 +27,4 @@ Plain HTML, CSS and a small script. No build step: open `index.html` in a browse
 
 ## Status
 
-Phase 2 of 5: design system and full homepage built. The other six pages arrive in Phase 3.
+Phase 3 of 5: all seven pages built. Facts still to confirm are tagged on the page and listed in docs/content-inventory.md.
