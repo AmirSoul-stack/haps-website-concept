@@ -446,3 +446,28 @@ table.schedule { width: 100%; border-collapse: collapse; font-size: var(--fs-sm)
 .lead-card .lf-row { align-items: end; }
 .lead-card .field input, .lead-card .field select { height: 48px; box-sizing: border-box; }
 .lead-card .field label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* =========================================================
+   Luxury refinements (Dec 5)
+   ========================================================= */
+/* quieter primary buttons: charcoal on light, ivory on dark; orange stays in the logo */
+.btn--primary { background: var(--charcoal); color: var(--ivory); border-color: var(--charcoal); }
+.btn--primary:hover { background: var(--brown); border-color: var(--brown); }
+.hero .btn--primary, .cta-band .btn--primary, .section--night .btn--primary, .page-hero:not(.page-hero--plain) .btn--primary { background: var(--ivory); color: var(--charcoal); border-color: var(--ivory); }
+.hero .btn--primary:hover, .cta-band .btn--primary:hover, .section--night .btn--primary:hover, .page-hero:not(.page-hero--plain) .btn--primary:hover { background: var(--gold-soft); border-color: var(--gold-soft); color: var(--charcoal); }
+.site-nav .btn--primary { color: var(--ivory); }
+.site-nav .btn--primary:hover, .site-nav .btn[aria-current="page"] { color: var(--ivory); }
+.lead-card { border-top-color: var(--gold); }
+.lead-card .btn--primary { background: var(--charcoal); color: var(--ivory); border-color: var(--charcoal); }
+.lead-card .btn--primary:hover { background: var(--brown); border-color: var(--brown); }
+.sticky-cta .book { background: var(--ivory); color: var(--charcoal); }
+
+/* consultation section */
+.consult-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 88px); align-items: center; }
+.consult-grid .lead-card { box-shadow: 0 30px 60px -30px rgba(28, 28, 26, .25); border: 1px solid var(--line); border-top: 3px solid var(--gold); }
+.consult-call { font-size: var(--fs-sm); color: var(--ink-2); }
+
+/* a single large statement in place of a list */
+.statement { font-family: var(--serif); font-size: clamp(24px, 2.8vw, 32px); line-height: 1.35; color: var(--charcoal); max-width: 22ch; margin: var(--s-2) 0 var(--s-4); }
+
+@media (max-width: 900px) { .consult-grid { grid-template-columns: 1fr; } }
