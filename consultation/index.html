@@ -8,8 +8,8 @@
   <meta name="description" content="Concept preview of the High Altitude Property Services landing page.">
   <link rel="icon" href="../assets/img/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
-  <link rel="preload" as="image" href="../assets/img/hero-aspen-deck-960.webp" imagesrcset="../assets/img/hero-aspen-deck-960.webp 960w, ../assets/img/hero-aspen-deck.webp 1920w" imagesizes="100vw">
-  <link rel="stylesheet" href="../assets/css/styles.css?v=20261205f">
+  <link rel="preload" as="image" href="../assets/img/aspen-dusk.webp">
+  <link rel="stylesheet" href="../assets/css/styles.css?v=20261207a">
 </head>
 <body data-page="landing-consultation" class="has-sticky">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -28,9 +28,12 @@
         </div>
       </header>
       <picture>
-        <source type="image/webp" srcset="../assets/img/hero-aspen-deck-960.webp 960w, ../assets/img/hero-aspen-deck.webp 1920w" sizes="100vw">
-        <img src="../assets/img/hero-aspen-deck.webp" alt="A snow-covered deck railing looking out over an aspen grove in winter" width="1920" height="1075" fetchpriority="high">
+        <img src="../assets/img/aspen-dusk.webp" alt="Aspen at dusk from the air, town lights below a snow-covered Aspen Mountain" width="1130" height="636" fetchpriority="high">
       </picture>
+        <video class="hero-video" muted loop playsinline preload="none" poster="../assets/img/hero-video-poster.webp" aria-hidden="true">
+          <source data-src="../assets/video/hero-loop.mp4" media="(min-width: 1200px)" type="video/mp4">
+          <source data-src="../assets/video/hero-loop-854.mp4" type="video/mp4">
+        </video>
       <div class="wrap">
         <div>
           <p class="eyebrow">For owners in Aspen, Snowmass, Woody Creek and the Vail Valley</p>
@@ -139,19 +142,25 @@
           <p class="eyebrow">From our owners</p>
           <h2 id="proof-title">Trusted by homeowners across the valley.</h2>
         </div>
-        <div class="testimonials">
-          <figure class="testimonial">
+        <div class="quotes" aria-live="polite">
+          <figure class="quote active">
             <blockquote>The most professional group I have worked with in the Roaring Fork Valley, and top pros in the world of luxury resort property management.</blockquote>
             <figcaption>L.M., Roaring Fork Valley homeowner</figcaption>
           </figure>
-          <figure class="testimonial">
-            <blockquote>Communication is prompt, service is seamless, and every detail is handled with competence and care.</blockquote>
+          <figure class="quote">
+            <blockquote>Communication is prompt, service is seamless, and every detail is handled with competence and care. A trusted partner for high-end mountain properties.</blockquote>
             <figcaption>K.L., Homeowner</figcaption>
           </figure>
-          <figure class="testimonial">
+          <figure class="quote">
             <blockquote>Always on the ball and consistently delivers an exceptional experience. You can tell they genuinely care about their clients.</blockquote>
             <figcaption>J.G., Homeowner</figcaption>
           </figure>
+        </div>
+        <div class="quote-dots" role="group" aria-label="Choose a testimonial">
+          <button type="button" aria-label="Testimonial 1"></button><button type="button" aria-label="Testimonial 2"></button><button type="button" aria-label="Testimonial 3"></button>
+        </div>
+        <div style="max-width:820px;margin:56px auto 0">
+          <button class="vwide" type="button" data-yt="a-utKUwWZZQ" aria-label="Play video: A welcome from High Altitude Property Services"><img src="../assets/img/welcome-poster.webp" alt="" loading="lazy"><span class="vc-play" aria-hidden="true"></span><span class="vc-text">A welcome from Rhys and Jenn</span></button>
         </div>
         <div class="founders">
           <div class="founder">
@@ -204,6 +213,6 @@
     <a class="call" href="tel:+19703791147">Call us</a>
     <a class="book" href="#form">Request assessment</a>
   </nav>
-  <script src="../assets/js/main.js?v=20261205f"></script>
+  <script src="../assets/js/main.js?v=20261207a"></script>
 </body>
 </html>

@@ -471,3 +471,67 @@ table.schedule { width: 100%; border-collapse: collapse; font-size: var(--fs-sm)
 .statement { font-family: var(--serif); font-size: clamp(24px, 2.8vw, 32px); line-height: 1.35; color: var(--charcoal); max-width: 22ch; margin: var(--s-2) 0 var(--s-4); }
 
 @media (max-width: 900px) { .consult-grid { grid-template-columns: 1fr; } }
+
+/* =========================================================
+   Motion layer (Dec 7) — slow, purposeful, optional
+   ========================================================= */
+/* hero video sits over the still image; phones and reduced-motion keep the still */
+.hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.2s ease; }
+.hero-video.playing { opacity: 1; }
+@media (max-width: 760px) { .hero-video { display: none; } }
+
+/* scroll reveal: only active once the script confirms it can run */
+.motion .reveal { opacity: 0; transform: translateY(18px); transition: opacity .9s ease, transform .9s cubic-bezier(.2,.7,.2,1); }
+.motion .reveal.in { opacity: 1; transform: none; }
+.motion .reveal-d1 { transition-delay: .12s; } .motion .reveal-d2 { transition-delay: .24s; } .motion .reveal-d3 { transition-delay: .36s; }
+
+/* slow drift on banner images */
+@keyframes drift { from { transform: scale(1.02); } to { transform: scale(1.1); } }
+.page-hero > img, .cta-band > img { animation: drift 24s ease-in-out infinite alternate; }
+
+/* hover details */
+.split-media, .service-block figure, .report-photos { overflow: hidden; }
+.split-media img, .service-block figure img { transition: transform 1.4s cubic-bezier(.2,.7,.2,1); }
+.split-media:hover img, .service-block figure:hover img { transform: scale(1.04); }
+.pillar, .card, .area, .pain, .season { transition: transform .5s ease, box-shadow .5s ease; }
+.pillar:hover, .card:hover, .area:hover, .pain:hover, .season:hover { transform: translateY(-4px); box-shadow: 0 18px 40px -24px rgba(28,28,26,.35); }
+
+/* rotating testimonials: one large quote at a time */
+.quotes { position: relative; max-width: 820px; margin: var(--s-5) auto 0; text-align: center; min-height: 230px; }
+.quotes .quote { position: absolute; inset: 0; margin: 0; opacity: 0; transition: opacity 1s ease; pointer-events: none; }
+.quotes .quote.active { position: relative; opacity: 1; pointer-events: auto; }
+.quotes blockquote { margin: 0 0 var(--s-3); font-family: var(--serif); font-size: clamp(22px, 2.6vw, 30px); line-height: 1.45; }
+.quotes blockquote::before { content: "\201C"; display: block; font-size: 64px; line-height: .6; color: var(--gold); margin-bottom: 14px; }
+.quotes figcaption { font-size: var(--fs-xs); letter-spacing: .12em; text-transform: uppercase; color: var(--warm-gray); }
+.quote-dots { display: flex; gap: 10px; justify-content: center; margin-top: var(--s-3); }
+.quote-dots button { width: 10px; height: 10px; border-radius: 50%; border: 1px solid var(--gold-text); background: transparent; padding: 0; cursor: pointer; }
+.quote-dots button[aria-current="true"] { background: var(--gold-text); }
+
+/* video cards (tap to play, nothing loads from YouTube until tapped) */
+.video-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s-3); margin-top: var(--s-5); }
+.vcard { position: relative; aspect-ratio: 9 / 16; overflow: hidden; background: var(--night); border: 0; padding: 0; cursor: pointer; color: #fff; text-align: left; font: inherit; width: 100%; }
+.vcard img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.4s cubic-bezier(.2,.7,.2,1); }
+.vcard::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(14,13,12,.05) 35%, rgba(14,13,12,.85) 100%); }
+.vcard:hover img { transform: scale(1.05); }
+.vcard .vc-text { position: absolute; left: 18px; right: 18px; bottom: 18px; z-index: 1; font-family: var(--serif); font-size: 19px; line-height: 1.3; }
+.vcard .vc-play { position: absolute; top: 16px; left: 16px; z-index: 1; width: 44px; height: 44px; border-radius: 50%; background: rgba(247,244,238,.92); display: grid; place-items: center; }
+.vcard .vc-play::before { content: ""; border-left: 12px solid var(--charcoal); border-top: 8px solid transparent; border-bottom: 8px solid transparent; margin-left: 3px; }
+.vcard iframe, .vwide iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.vwide { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: var(--night); border: 0; padding: 0; cursor: pointer; width: 100%; color: #fff; font: inherit; text-align: left; }
+.vwide img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.4s cubic-bezier(.2,.7,.2,1); }
+.vwide:hover img { transform: scale(1.03); }
+.vwide::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(14,13,12,0) 40%, rgba(14,13,12,.75) 100%); }
+.vwide .vc-play { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); z-index: 1; width: 72px; height: 72px; border-radius: 50%; background: rgba(247,244,238,.92); display: grid; place-items: center; }
+.vwide .vc-play::before { content: ""; border-left: 18px solid var(--charcoal); border-top: 12px solid transparent; border-bottom: 12px solid transparent; margin-left: 5px; }
+.vwide .vc-text { position: absolute; left: 24px; bottom: 20px; z-index: 1; font-family: var(--serif); font-size: 22px; }
+.vcard.loaded::after, .vwide.loaded::after { display: none; }
+
+@media (max-width: 900px) { .video-strip { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .video-strip { grid-template-columns: 1fr 1fr; gap: 10px; } .vcard .vc-text { font-size: 15px; left: 12px; right: 12px; bottom: 12px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .page-hero > img, .cta-band > img { animation: none; }
+  .hero-video { display: none; }
+  .motion .reveal { opacity: 1; transform: none; transition: none; }
+  .quotes .quote { transition: none; }
+}

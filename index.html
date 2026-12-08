@@ -8,9 +8,9 @@
   <meta name="description" content="Concept preview of the High Altitude Property Services website.">
   <link rel="icon" href="assets/img/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-  <link rel="preload" as="image" href="assets/img/hero-aspen-deck-960.webp" imagesrcset="assets/img/hero-aspen-deck-960.webp 960w, assets/img/hero-aspen-deck.webp 1920w" imagesizes="100vw">
+  <link rel="preload" as="image" href="assets/img/aspen-dusk.webp">
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/playfair-display-latin-500-normal.woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261205f">
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261207a">
 </head>
 <body data-page="home" class="has-sticky">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -38,9 +38,12 @@
     <!-- Hero -->
     <section class="hero" aria-labelledby="hero-title">
       <picture>
-        <source type="image/webp" srcset="assets/img/hero-aspen-deck-960.webp 960w, assets/img/hero-aspen-deck.webp 1920w" sizes="100vw">
-        <img src="assets/img/hero-aspen-deck.webp" alt="A snow-covered deck railing looking out over an aspen grove in winter" width="1920" height="1075" fetchpriority="high">
+        <img src="assets/img/aspen-dusk.webp" alt="Aspen at dusk from the air, town lights below a snow-covered Aspen Mountain" width="1130" height="636" fetchpriority="high">
       </picture>
+        <video class="hero-video" muted loop playsinline preload="none" poster="assets/img/hero-video-poster.webp" aria-hidden="true">
+          <source data-src="assets/video/hero-loop.mp4" media="(min-width: 1200px)" type="video/mp4">
+          <source data-src="assets/video/hero-loop-854.mp4" type="video/mp4">
+        </video>
       <div class="wrap">
         <div>
         <p class="eyebrow">Aspen · Snowmass · Woody Creek · Vail Valley</p>
@@ -227,19 +230,41 @@
           <p class="eyebrow">From our owners</p>
           <h2 id="clients-title">Trusted by homeowners across the valley.</h2>
         </div>
-        <div class="testimonials">
-          <figure class="testimonial">
+        <div class="quotes" aria-live="polite">
+          <figure class="quote active">
             <blockquote>The most professional group I have worked with in the Roaring Fork Valley, and top pros in the world of luxury resort property management.</blockquote>
             <figcaption>L.M., Roaring Fork Valley homeowner</figcaption>
           </figure>
-          <figure class="testimonial">
+          <figure class="quote">
             <blockquote>Communication is prompt, service is seamless, and every detail is handled with competence and care. A trusted partner for high-end mountain properties.</blockquote>
             <figcaption>K.L., Homeowner</figcaption>
           </figure>
-          <figure class="testimonial">
+          <figure class="quote">
             <blockquote>Always on the ball and consistently delivers an exceptional experience. You can tell they genuinely care about their clients.</blockquote>
             <figcaption>J.G., Homeowner</figcaption>
           </figure>
+        </div>
+        <div class="quote-dots" role="group" aria-label="Choose a testimonial">
+          <button type="button" aria-label="Testimonial 1"></button><button type="button" aria-label="Testimonial 2"></button><button type="button" aria-label="Testimonial 3"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Life at altitude: tap-to-play Shorts -->
+    <section class="section section--linen" aria-labelledby="life-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Life at altitude</p>
+            <h2 id="life-title">A closer look at how we care for mountain homes.</h2>
+          </div>
+          <a class="text-link" href="https://www.youtube.com/@HighAltitudePropertyServices/shorts" target="_blank" rel="noopener">More on YouTube</a>
+        </div>
+        <div class="video-strip">
+          <button class="vcard" type="button" data-yt="hfN4Ib9ofVY" aria-label="Play video: Luxury mountain homes need a different level of attention"><img src="assets/img/home-aerial.webp" alt="" loading="lazy"><span class="vc-play" aria-hidden="true"></span><span class="vc-text">A different level of attention</span></button>
+          <button class="vcard" type="button" data-yt="E9qU-_Lly9E" aria-label="Play video: Clean and spotless the moment you walk in"><img src="assets/img/lit-pines.webp" alt="" loading="lazy"><span class="vc-play" aria-hidden="true"></span><span class="vc-text">Spotless the moment you walk in</span></button>
+          <button class="vcard" type="button" data-yt="JptaHufXtqo" aria-label="Play video: Small problems become expensive disasters"><img src="assets/img/deck-alpenglow.webp" alt="" loading="lazy"><span class="vc-play" aria-hidden="true"></span><span class="vc-text">Small problems, expensive disasters</span></button>
+          <button class="vcard" type="button" data-yt="a4gdUaI6M14" aria-label="Play video: Owning a mountain home should feel like an escape"><img src="assets/img/ranch.webp" alt="" loading="lazy"><span class="vc-play" aria-hidden="true"></span><span class="vc-text">An escape, not another thing on your mind</span></button>
         </div>
       </div>
     </section>
@@ -357,6 +382,6 @@
     <a class="call" href="tel:+19703791147">Call us</a>
     <a class="book" href="#form">Request consultation</a>
   </nav>
-  <script src="assets/js/main.js?v=20261205f"></script>
+  <script src="assets/js/main.js?v=20261207a"></script>
 </body>
 </html>

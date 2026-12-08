@@ -87,3 +87,69 @@
     if (form) form.addEventListener('submit', function (e) { handleSubmit(box, form, e); });
   });
 })();
+
+// ---------- Motion layer ----------
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Hero video: only on larger screens and when motion is welcome; fades in once it is actually playing.
+  document.querySelectorAll('video.hero-video').forEach(function (v) {
+    if (reduce || window.innerWidth <= 760) { v.remove(); return; }
+    v.querySelectorAll('source[data-src]').forEach(function (s) {
+      if (!s.media || window.matchMedia(s.media).matches) s.src = s.dataset.src;
+    });
+    v.load();
+    v.addEventListener('playing', function () { v.classList.add('playing'); });
+    var p = v.play(); if (p && p.catch) p.catch(function () {});
+  });
+
+  // Scroll reveals: content is visible by default; hidden only after we know the observer works.
+  if (!reduce && 'IntersectionObserver' in window) {
+    var targets = document.querySelectorAll('main .section h2, main .section .lead, main .pillar, main .step, main .card, main .season, main .area, main .pain, main .vcard, main .report, main .split-media, main .founder, main .service-block, main .quotes, main .lead-card');
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    targets.forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight) return; // already on screen: never hide it
+      el.classList.add('reveal');
+      var sib = el.parentElement ? Array.prototype.indexOf.call(el.parentElement.children, el) : 0;
+      if (sib > 0 && sib < 4) el.classList.add('reveal-d' + sib);
+      io.observe(el);
+    });
+    document.documentElement.classList.add('motion');
+  }
+
+  // Rotating testimonials
+  document.querySelectorAll('.quotes').forEach(function (box) {
+    var quotes = box.querySelectorAll('.quote');
+    var dots = box.parentElement.querySelectorAll('.quote-dots button');
+    var i = 0, timer;
+    function show(n) {
+      i = (n + quotes.length) % quotes.length;
+      quotes.forEach(function (q, k) { q.classList.toggle('active', k === i); q.setAttribute('aria-hidden', k === i ? 'false' : 'true'); });
+      dots.forEach(function (d, k) { d.setAttribute('aria-current', k === i ? 'true' : 'false'); });
+    }
+    function start() { if (!reduce) timer = setInterval(function () { show(i + 1); }, 7000); }
+    dots.forEach(function (d, k) { d.addEventListener('click', function () { clearInterval(timer); show(k); start(); }); });
+    box.addEventListener('mouseenter', function () { clearInterval(timer); });
+    box.addEventListener('mouseleave', function () { clearInterval(timer); start(); });
+    show(0); start();
+  });
+
+  // Tap-to-play YouTube: nothing loads from YouTube until the visitor asks for it.
+  document.querySelectorAll('[data-yt]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      if (btn.classList.contains('loaded')) return;
+      var f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + btn.dataset.yt + '?autoplay=1&playsinline=1&rel=0&modestbranding=1';
+      f.title = btn.getAttribute('aria-label') || 'Video';
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      f.allowFullscreen = true;
+      var holder = document.createElement('div');
+      holder.className = btn.className + ' loaded';
+      holder.appendChild(f);
+      btn.replaceWith(holder);
+    });
+  });
+})();
