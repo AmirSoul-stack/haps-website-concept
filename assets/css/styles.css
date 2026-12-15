@@ -529,6 +529,22 @@ table.schedule { width: 100%; border-collapse: collapse; font-size: var(--fs-sm)
 @media (max-width: 900px) { .video-strip { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 600px) { .video-strip { grid-template-columns: 1fr 1fr; gap: 10px; } .vcard .vc-text { font-size: 15px; left: 12px; right: 12px; bottom: 12px; } }
 
+/* =========================================================
+   Moment landing pages: /arrival/ and /new-owner/
+   ========================================================= */
+.pains--4 { grid-template-columns: repeat(2, 1fr); }
+.report-status--sample { color: var(--charcoal); background: #F3872C; }
+.report--binder { border-left: 6px solid var(--burnt); }
+.binder-list { margin: 0 0 16px; font-size: 14px; line-height: 1.5; }
+.binder-list > div { display: grid; grid-template-columns: 110px 1fr; gap: 4px 16px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.binder-list > div:first-child { padding-top: 0; }
+.binder-list dt { font-weight: 600; }
+.binder-list dd { margin: 0; color: var(--ink-2); }
+.founders-intro { max-width: 820px; margin: var(--s-5) auto 0; }
+.sticky-cta--call { grid-template-columns: 1fr; }
+[data-page="landing-arrival"] .lp-footer, [data-page="landing-new-owner"] .lp-footer { padding-left: 20px; padding-right: 20px; }
+@media (max-width: 900px) { .pains--4 { grid-template-columns: 1fr; } }
+
 @media (prefers-reduced-motion: reduce) {
   .page-hero > img, .cta-band > img { animation: none; }
   .hero-video { display: none; }

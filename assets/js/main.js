@@ -26,6 +26,10 @@
   document.querySelectorAll('input[name="source"]').forEach(function (el) {
     el.value = source || (document.body.dataset.page || 'site');
   });
+  // Links like .../arrival/?src=instagram fill the hidden "src" field (blank if absent).
+  document.querySelectorAll('input[name="src"]').forEach(function (el) {
+    el.value = params.get('src') || '';
+  });
   if (ref) {
     document.querySelectorAll('input[name="referral"]').forEach(function (el) {
       if (!el.value) el.value = ref.replace(/[-_]+/g, ' ');
@@ -71,7 +75,8 @@
     if (!FORM_ENDPOINT) { done(); return; } // concept mode
 
     var data = new URLSearchParams(new FormData(form));
-    data.set('page', window.location.pathname);
+    // Pages with their own hidden "page" field (arrival, new-owner) keep that value.
+    if (!data.get('page')) data.set('page', window.location.pathname);
     if (btn) { btn.disabled = true; btn.textContent = 'Sending…'; }
     // Apps Script does not return CORS headers, so the response is opaque; a network error is the only failure we can see.
     fetch(FORM_ENDPOINT, { method: 'POST', mode: 'no-cors', body: data })
